@@ -343,7 +343,7 @@ function adminHtml(): string {
     document.querySelector("#save").addEventListener("click", async () => {
       collect();
       setStatus("保存中");
-      const response = await fetch("/api/site", {
+      const response = await fetch("/settings/api/site", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(state.data)
@@ -356,7 +356,7 @@ function adminHtml(): string {
       setStatus("已保存，并重新生成 index.html");
     });
 
-    fetch("/api/site")
+    fetch("/settings/api/site")
       .then((response) => response.json())
       .then((data) => {
         state.data = data;
@@ -373,6 +373,14 @@ async function getSiteData(): Promise<SiteData> {
   return JSON.parse(await readFile(dataPath, "utf8")) as SiteData;
 }
 
+async function getFrontHtml(): Promise<string> {
+  try {
+    return await readFile(indexPath, "utf8");
+  } catch {
+    return renderIndex(await getSiteData());
+  }
+}
+
 async function saveSiteData(data: SiteData) {
   const html = renderIndex(data);
 
@@ -387,16 +395,21 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
 
     if (req.method === "GET" && url.pathname === "/") {
+      send(res, 200, await getFrontHtml(), "text/html; charset=utf-8");
+      return;
+    }
+
+    if (req.method === "GET" && url.pathname === "/settings") {
       send(res, 200, adminHtml(), "text/html; charset=utf-8");
       return;
     }
 
-    if (req.method === "GET" && url.pathname === "/api/site") {
+    if (req.method === "GET" && url.pathname === "/settings/api/site") {
       send(res, 200, JSON.stringify(await getSiteData()), "application/json; charset=utf-8");
       return;
     }
 
-    if (req.method === "POST" && url.pathname === "/api/site") {
+    if (req.method === "POST" && url.pathname === "/settings/api/site") {
       const body = await readBody(req);
       const data = JSON.parse(body) as unknown;
       assertSiteData(data);
@@ -413,5 +426,6 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`Navigation admin: http://localhost:${port}`);
+  console.log(`Navigation site: http://localhost:${port}`);
+  console.log(`Navigation settings: http://localhost:${port}/settings`);
 });

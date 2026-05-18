@@ -273,7 +273,7 @@ export function renderIndex(data: SiteData): string {
   <main class="page">
     <section class="hero" aria-labelledby="site-title">
       <div>
-        <div class="kicker">UID Wiki</div>
+        <div class="kicker"> 开发中 </div>
         <h1 id="site-title">${title}</h1>
       </div>
       <p class="subtitle">${subtitle}</p>
