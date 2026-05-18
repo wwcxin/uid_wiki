@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderIndex } from "./render.js";
@@ -8,6 +8,8 @@ import type { SiteData } from "./types.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = resolve(root, "data/navigation.json");
 const indexPath = resolve(root, "index.html");
+const publicPath = resolve(root, "public");
+const publicIndexPath = resolve(publicPath, "index.html");
 const port = Number(process.env.PORT || 3300);
 
 function send(res: ServerResponse, status: number, body: string, contentType = "text/plain; charset=utf-8") {
@@ -372,8 +374,12 @@ async function getSiteData(): Promise<SiteData> {
 }
 
 async function saveSiteData(data: SiteData) {
+  const html = renderIndex(data);
+
+  await mkdir(publicPath, { recursive: true });
   await writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
-  await writeFile(indexPath, renderIndex(data), "utf8");
+  await writeFile(indexPath, html, "utf8");
+  await writeFile(publicIndexPath, html, "utf8");
 }
 
 const server = createServer(async (req, res) => {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx src/server.ts",
-    "build": "tsc",
+    "build": "tsc && node dist/generate.js",
     "start": "node dist/server.js",
     "generate": "tsx src/generate.ts"
   },
