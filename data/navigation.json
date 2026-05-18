@@ -1,0 +1,54 @@
+{
+  "title": "UID Wiki",
+  "subtitle": "一个由AI编写的简易导航页，后续将拓展热门二游工具",
+  "groups": [
+    {
+      "id": "daily",
+      "name": "游戏工具",
+      "links": [
+        {
+          "id": "github",
+          "name": "异环",
+          "url": "https://nte.uid.wiki",
+          "iconUrl": "https://yh.wanmei.com/favicon.ico"
+        },
+        {
+          "id": "link-1qerlwo",
+          "name": "鸣潮",
+          "url": "https://mc.uid.wiki",
+          "iconUrl": "https://mc.kurogames.com/static4.0/favicon.ico"
+        },
+        {
+          "id": "link-o759zci",
+          "name": "原神",
+          "url": "https://genshin.uid.wiki",
+          "iconUrl": "https://ys.mihoyo.com/main/favicon.ico"
+        },
+        {
+          "id": "link-02bens6",
+          "name": "崩坏:星穹铁道",
+          "url": "https://sr.uid.wiki",
+          "iconUrl": "https://sr.mihoyo.com/favicon-mi.ico"
+        },
+        {
+          "id": "link-so020fb",
+          "name": "明日方舟：终末地",
+          "url": "https://zmd.uid.wiki",
+          "iconUrl": "https://img-tc.tapimg.com/market/images/20f852433d148f474fa775c9bbefd83c.png/_tap_appicon.jpg"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "学习资料",
+      "links": [
+        {
+          "id": "typescript",
+          "name": "JavaScript",
+          "url": "https://zh.javascript.info",
+          "iconUrl": "https://zh.javascript.info/img/favicon/apple-touch-icon-precomposed.png"
+        }
+      ]
+    }
+  ]
+}

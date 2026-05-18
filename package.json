@@ -1,0 +1,17 @@
+{
+  "name": "uid-wiki-navigation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "generate": "tsx src/generate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "tsx": "^4.15.6",
+    "typescript": "^5.4.5"
+  }
+}
