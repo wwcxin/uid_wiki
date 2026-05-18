@@ -290,12 +290,26 @@ export function renderIndex(data: SiteData): string {
     const fallbackIcon = "${fallbackIcon}";
     const groupsEl = document.querySelector("#groups");
 
+    function escapeAttr(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function iconSrc(value) {
+      const src = String(value || "").trim();
+      return src || fallbackIcon;
+    }
+
     groupsEl.innerHTML = siteData.groups.map((group, index) => {
       const links = group.links.length
         ? group.links.map((link) => \`
-          <a class="link" href="\${link.url}" target="_blank" rel="noopener noreferrer">
-            <img src="\${link.iconUrl || fallbackIcon}" alt="" loading="lazy" onerror="this.src=fallbackIcon">
-            <span>\${link.name}</span>
+          <a class="link" href="\${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">
+            <img src="\${escapeAttr(iconSrc(link.iconUrl))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src=fallbackIcon">
+            <span>\${escapeAttr(link.name)}</span>
           </a>
         \`).join("")
         : '<div class="empty">这个分组还没有入口</div>';
@@ -303,7 +317,7 @@ export function renderIndex(data: SiteData): string {
       return \`
         <article class="group" style="animation-delay: \${index * 90}ms">
           <div class="group-head">
-            <h2>\${group.name}</h2>
+            <h2>\${escapeAttr(group.name)}</h2>
             <span class="count">\${group.links.length}</span>
           </div>
           <div class="links">\${links}</div>

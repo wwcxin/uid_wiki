@@ -264,16 +264,30 @@
     <section class="groups" id="groups"></section>
   </main>
   <script>
-    const siteData = {"title":"UID Wiki","subtitle":"一个由AI编写的简易导航页，后续将拓展热门二游工具","groups":[{"id":"daily","name":"游戏工具","links":[{"id":"github","name":"异环","url":"https://nte.uid.wiki","iconUrl":"https://yh.wanmei.com/favicon.ico"},{"id":"link-1qerlwo","name":"鸣潮","url":"https://mc.uid.wiki","iconUrl":"https://mc.kurogames.com/static4.0/favicon.ico"},{"id":"link-o759zci","name":"原神","url":"https://genshin.uid.wiki","iconUrl":"https://ys.mihoyo.com/main/favicon.ico"},{"id":"link-02bens6","name":"崩坏:星穹铁道","url":"https://sr.uid.wiki","iconUrl":"https://sr.mihoyo.com/favicon-mi.ico"},{"id":"link-so020fb","name":"明日方舟：终末地","url":"https://zmd.uid.wiki","iconUrl":"https://img-tc.tapimg.com/market/images/20f852433d148f474fa775c9bbefd83c.png/_tap_appicon.jpg"}]},{"id":"learning","name":"学习资料","links":[{"id":"typescript","name":"JavaScript","url":"https://zh.javascript.info","iconUrl":"https://zh.javascript.info/img/favicon/apple-touch-icon-precomposed.png"}]}]};
+    const siteData = {"title":"UID Wiki","subtitle":"一个由AI编写的简易导航页，后续将拓展热门二游工具","groups":[{"id":"daily","name":"游戏工具","links":[{"id":"github","name":"异环","url":"https://nte.uid.wiki","iconUrl":"https://yh.wanmei.com/favicon.ico"},{"id":"link-1qerlwo","name":"鸣潮","url":"https://mc.uid.wiki","iconUrl":"https://mc.kurogames.com/static4.0/favicon.ico"},{"id":"link-o759zci","name":"原神","url":"https://genshin.uid.wiki","iconUrl":"https://ys.mihoyo.com/main/favicon.ico"},{"id":"link-02bens6","name":"崩坏:星穹铁道","url":"https://sr.uid.wiki","iconUrl":"https://sr.mihoyo.com/favicon-mi.ico"},{"id":"link-jyn63yd","name":"明日方舟：终末地","url":"https://zmd.uid.wiki","iconUrl":"https://img-tc.tapimg.com/market/images/20f852433d148f474fa775c9bbefd83c.png/_tap_appicon.jpg"}]},{"id":"learning","name":"学习资料","links":[{"id":"typescript","name":"JavaScript","url":"https://zh.javascript.info","iconUrl":"https://zh.javascript.info/img/favicon/apple-touch-icon-precomposed.png"}]}]};
     const fallbackIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23bfefff'/%3E%3Cpath d='M20 34c8-15 16-15 24 0' fill='none' stroke='%23ff7db8' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='25' r='4' fill='%23466a86'/%3E%3Ccircle cx='40' cy='25' r='4' fill='%23466a86'/%3E%3C/svg%3E";
     const groupsEl = document.querySelector("#groups");
+
+    function escapeAttr(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function iconSrc(value) {
+      const src = String(value || "").trim();
+      return src || fallbackIcon;
+    }
 
     groupsEl.innerHTML = siteData.groups.map((group, index) => {
       const links = group.links.length
         ? group.links.map((link) => `
-          <a class="link" href="${link.url}" target="_blank" rel="noopener noreferrer">
-            <img src="${link.iconUrl || fallbackIcon}" alt="" loading="lazy" onerror="this.src=fallbackIcon">
-            <span>${link.name}</span>
+          <a class="link" href="${escapeAttr(link.url)}" target="_blank" rel="noopener noreferrer">
+            <img src="${escapeAttr(iconSrc(link.iconUrl))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src=fallbackIcon">
+            <span>${escapeAttr(link.name)}</span>
           </a>
         `).join("")
         : '<div class="empty">这个分组还没有入口</div>';
@@ -281,7 +295,7 @@
       return `
         <article class="group" style="animation-delay: ${index * 90}ms">
           <div class="group-head">
-            <h2>${group.name}</h2>
+            <h2>${escapeAttr(group.name)}</h2>
             <span class="count">${group.links.length}</span>
           </div>
           <div class="links">${links}</div>
